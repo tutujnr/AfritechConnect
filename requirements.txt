@@ -1,0 +1,4 @@
+# Core pipeline and all tests use only the Python standard library (Python 3.9+).
+# Only the optional live model call needs this:
+anthropic
+python-dotenv
