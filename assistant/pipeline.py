@@ -7,7 +7,7 @@ from .validate import validate
 
 @dataclass
 class Result:
-    status: str
+    status: str                      # answered | escalated | rejected
     message: str
     escalate: bool = False
     reasons: list = field(default_factory=list)

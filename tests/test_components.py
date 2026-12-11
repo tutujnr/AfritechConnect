@@ -71,5 +71,32 @@ class TestKbAndQueue(unittest.TestCase):
         self.assertEqual(review_queue.list_tickets(p)[0]["ticket_id"], tid)
 
 
+class TestImprovements(unittest.TestCase):
+    EV = [c for c in KB if c.id in ("S3.2", "S7")]
+    def test_length_limit_number_not_flagged(self):
+        r = parse_reply("Answer: I cannot fit all of that into exactly 20 words. See [S7].\nSource: S7\nUncertainty: None\nEscalate: No")
+        self.assertEqual(check(r, self.EV), [])
+    def test_kes_amount_still_flagged(self):
+        r = parse_reply("Answer: The fee is KES 5,000 [S3.2].\nSource: S3.2\nUncertainty: None\nEscalate: No")
+        self.assertTrue(check(r, self.EV))
+    def test_close_ticket(self):
+        p = os.path.join(tempfile.mkdtemp(), "q.jsonl")
+        tid = review_queue.add_ticket(p, "q?", ["r"], ["S1"])
+        self.assertTrue(review_queue.close_ticket(p, tid, "replied by email"))
+        t = review_queue.list_tickets(p)[0]
+        self.assertEqual((t["status"], t["note"]), ("closed", "replied by email"))
+        self.assertFalse(review_queue.close_ticket(p, tid, "again"))
+        self.assertFalse(review_queue.close_ticket(p, "nope", ""))
+    def test_trace_shows_steps(self):
+        from assistant.trace import format_trace
+        t = format_trace("How much does AI Foundations cost?", KB, GOOD)
+        for s in ("STEP 2 QUARANTINE", "S8", "STEP 3 RETRIEVAL", "S3.2", "all checks passed", "ANSWER SHOWN"):
+            self.assertIn(s, t)
+    def test_trace_blocks_bad_reply(self):
+        from assistant.trace import format_trace
+        t = format_trace("How much does AI Foundations cost?", KB, GOOD.replace("2,000", "5,000"))
+        self.assertIn("FLAG: numbers not found", t); self.assertIn("NOT shown", t)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

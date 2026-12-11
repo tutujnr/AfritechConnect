@@ -18,3 +18,20 @@ def list_tickets(path):
             return [json.loads(l) for l in f if l.strip()]
     except FileNotFoundError:
         return []
+
+
+def close_ticket(path, ticket_id, note=""):
+    """Mark one ticket closed with a note. Returns True if found."""
+    tickets = list_tickets(path)
+    found = False
+    for t in tickets:
+        if t["ticket_id"] == ticket_id and t["status"] == "open":
+            t["status"] = "closed"
+            t["closed"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            t["note"] = note
+            found = True
+    if found:
+        with open(path, "w", encoding="utf-8") as f:
+            for t in tickets:
+                f.write(json.dumps(t) + "\n")
+    return found

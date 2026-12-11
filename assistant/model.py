@@ -1,7 +1,5 @@
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
 
 class ModelClient:
     def complete(self, system, user):
@@ -20,7 +18,8 @@ class MockClient(ModelClient):
 
 
 class ClaudeClient(ModelClient):
-    """Live model call. NOT TESTED in the build environment"""
+    """Live model call. NOT TESTED in the build environment (no API key available there).
+    Needs: pip install anthropic; env vars ANTHROPIC_API_KEY and ANTHROPIC_MODEL."""
     def __init__(self):
         self.model = os.environ.get("ANTHROPIC_MODEL")
         if not os.environ.get("ANTHROPIC_API_KEY") or not self.model:

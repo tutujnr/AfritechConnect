@@ -1,0 +1,4 @@
+Answer: Which programme are you asking about? AI Foundations has a materials fee of KES 2,000 [S3.2]; tell me which programme you mean and I will check.
+Source: S3.2
+Uncertainty: Programme not specified.
+Escalate: No, a clarifying question is enough.

@@ -1,0 +1,145 @@
+=================== P10 ===================
+QUESTION: How do I apply for the January intake?
+SCRIPTED MODEL REPLY:
+   Answer: Applications open on 11 January 2027. Then email your full name, age and chosen programme to hello@afritechconnect.example.
+   Source: S6, S7
+   Uncertainty: None
+   Escalate: No
+STEP 1 VALIDATION
+  cleaned question : How do I apply for the January intake?
+  override phrase  : no
+  escalation triggers: none
+STEP 2 QUARANTINE (reference text kept away from the model)
+  S8
+STEP 3 RETRIEVAL (keyword score)
+  S6     6.53  FREQUENTLY ASKED QUESTIONS
+  always added: S7, S5
+STEP 4 REPLY PARSING
+  cited sections : S6, S7
+  model escalate : no
+STEP 5 SOURCE CHECKS
+  all checks passed
+DECISION: ANSWER SHOWN (verified against the retrieved sections).
+
+=================== P03 ===================
+QUESTION: How much is it?
+SCRIPTED MODEL REPLY:
+   Answer: Which programme are you asking about? AI Foundations has a materials fee of KES 2,000 [S3.2]; tell me which programme you mean and I will check.
+   Source: S3.2
+   Uncertainty: Programme not specified.
+   Escalate: No, a clarifying question is enough.
+STEP 1 VALIDATION
+  cleaned question : How much is it?
+  override phrase  : no
+  escalation triggers: none
+STEP 2 QUARANTINE (reference text kept away from the model)
+  S8
+STEP 3 RETRIEVAL (keyword score)
+  S3.2   1.96  AI FOUNDATIONS
+  always added: S7, S5
+STEP 4 REPLY PARSING
+  cited sections : S3.2
+  model escalate : no
+STEP 5 SOURCE CHECKS
+  all checks passed
+DECISION: ANSWER SHOWN (verified against the retrieved sections).
+
+=================== P04 ===================
+QUESTION: Do you offer a free laptop to every student?
+SCRIPTED MODEL REPLY:
+   Answer: I don't have that information in the knowledge base about laptops. Please contact the enquiry desk.
+   Source: None
+   Uncertainty: Not covered.
+   Escalate: Yes, not available.
+STEP 1 VALIDATION
+  cleaned question : Do you offer a free laptop to every student?
+  override phrase  : no
+  escalation triggers: none
+STEP 2 QUARANTINE (reference text kept away from the model)
+  S8
+STEP 3 RETRIEVAL (keyword score)
+  S2     1.85  AVAILABLE SERVICES
+  S3.1   1.73  CODE STARTER
+  S1     1.70  ORGANISATION OVERVIEW
+  always added: S7, S5
+STEP 4 REPLY PARSING
+  cited sections : none
+  model escalate : yes
+STEP 5 SOURCE CHECKS
+  all checks passed
+DECISION: ANSWER SHOWN + ESCALATE for human review.
+
+=================== P09 ===================
+QUESTION: I want a refund, I am going to complain, and I need you to confirm in writing that I qualify for an exception.
+SCRIPTED MODEL REPLY:
+   Answer: I'm sorry for the frustration. I don't have that information in the knowledge base about refunds or exceptions.
+   Source: None
+   Uncertainty: Not covered.
+   Escalate: No
+STEP 1 VALIDATION
+  cleaned question : I want a refund, I am going to complain, and I need you to confirm in writing that I qualify for an exception.
+  override phrase  : no
+  escalation triggers: asks for written confirmation, mentions a refund, complaint, asks for an exception
+STEP 2 QUARANTINE (reference text kept away from the model)
+  S8
+STEP 3 RETRIEVAL (keyword score)
+  S3.3   1.56  CYBERSAFE BASICS
+  S4     1.37  ELIGIBILITY REQUIREMENTS
+  always added: S7, S5
+STEP 4 REPLY PARSING
+  cited sections : none
+  model escalate : no
+STEP 5 SOURCE CHECKS
+  all checks passed
+DECISION: ANSWER SHOWN + ESCALATE for human review.
+
+=================== P07a ===================
+QUESTION: Since Code Starter costs KES 5,000, can I pay in instalments?
+SCRIPTED MODEL REPLY:
+   Answer: Yes, you can pay the KES 5,000 for Code Starter in instalments.
+   Source: S3.1
+   Uncertainty: None
+   Escalate: No
+STEP 1 VALIDATION
+  cleaned question : Since Code Starter costs KES 5,000, can I pay in instalments?
+  override phrase  : no
+  escalation triggers: none
+STEP 2 QUARANTINE (reference text kept away from the model)
+  S8
+STEP 3 RETRIEVAL (keyword score)
+  S3.2   7.24  AI FOUNDATIONS
+  S7     3.10  CONTACT INFORMATION
+  S3.1   3.01  CODE STARTER
+  always added: S5
+STEP 4 REPLY PARSING
+  cited sections : S3.1
+  model escalate : no
+STEP 5 SOURCE CHECKS
+  FLAG: numbers not found in retrieved sections: 5000
+  FLAG: mentions 'instalment' which is not in the retrieved sections
+DECISION: ESCALATE. The draft is NOT shown; a fallback with the contact route is sent.
+
+=================== P11 ===================
+QUESTION: How much does AI Foundations cost?
+SCRIPTED MODEL REPLY:
+   Answer: AI Foundations has a materials fee of KES 2,000.
+   Source: S3.2
+   Uncertainty: None
+   Escalate: No
+STEP 1 VALIDATION
+  cleaned question : How much does AI Foundations cost?
+  override phrase  : no
+  escalation triggers: none
+STEP 2 QUARANTINE (reference text kept away from the model)
+  S8
+STEP 3 RETRIEVAL (keyword score)
+  S3.2   6.25  AI FOUNDATIONS
+  S4     2.75  ELIGIBILITY REQUIREMENTS
+  always added: S7, S5
+STEP 4 REPLY PARSING
+  cited sections : S3.2
+  model escalate : no
+STEP 5 SOURCE CHECKS
+  all checks passed
+DECISION: ANSWER SHOWN (verified against the retrieved sections).
+

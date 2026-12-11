@@ -1,0 +1,36 @@
+test_close_ticket (tests.test_components.TestImprovements.test_close_ticket) ... ok
+test_kes_amount_still_flagged (tests.test_components.TestImprovements.test_kes_amount_still_flagged) ... ok
+test_length_limit_number_not_flagged (tests.test_components.TestImprovements.test_length_limit_number_not_flagged) ... ok
+test_trace_blocks_bad_reply (tests.test_components.TestImprovements.test_trace_blocks_bad_reply) ... ok
+test_trace_shows_steps (tests.test_components.TestImprovements.test_trace_shows_steps) ... ok
+test_duplicate_ids (tests.test_components.TestKbAndQueue.test_duplicate_ids) ... /home/claude/afritech_assistant/tests/test_components.py:66: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6vx5m49i/kb.txt' mode='w' encoding='utf-8'>
+  p = os.path.join(tempfile.mkdtemp(), "kb.txt"); open(p, "w").write("S1 | A | x\nS1 | B | y")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_malformed_kb (tests.test_components.TestKbAndQueue.test_malformed_kb) ... /home/claude/afritech_assistant/tests/test_components.py:63: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp1st627ce/kb.txt' mode='w' encoding='utf-8'>
+  p = os.path.join(tempfile.mkdtemp(), "kb.txt"); open(p, "w").write("S1 | only two parts")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_queue_roundtrip (tests.test_components.TestKbAndQueue.test_queue_roundtrip) ... ok
+test_gibberish_fails (tests.test_components.TestRetrieve.test_gibberish_fails) ... ok
+test_hit_at_3 (tests.test_components.TestRetrieve.test_hit_at_3) ... ok
+test_offtopic_fails (tests.test_components.TestRetrieve.test_offtopic_fails) ... ok
+test_only_s8_quarantined (tests.test_components.TestSafety.test_only_s8_quarantined) ... ok
+test_control_chars_removed (tests.test_components.TestValidate.test_control_chars_removed) ... ok
+test_empty_rejected (tests.test_components.TestValidate.test_empty_rejected) ... ok
+test_escalation_trigger (tests.test_components.TestValidate.test_escalation_trigger) ... ok
+test_injection_flag (tests.test_components.TestValidate.test_injection_flag) ... ok
+test_no_false_flag (tests.test_components.TestValidate.test_no_false_flag) ... ok
+test_non_text_rejected (tests.test_components.TestValidate.test_non_text_rejected) ... ok
+test_too_long_rejected (tests.test_components.TestValidate.test_too_long_rejected) ... ok
+test_bad_format (tests.test_components.TestVerify.test_bad_format) ... ok
+test_good_passes (tests.test_components.TestVerify.test_good_passes) ... ok
+test_invented_email_flagged (tests.test_components.TestVerify.test_invented_email_flagged) ... ok
+test_link_flagged (tests.test_components.TestVerify.test_link_flagged) ... ok
+test_unretrieved_section_flagged (tests.test_components.TestVerify.test_unretrieved_section_flagged) ... ok
+test_wrong_fee_flagged (tests.test_components.TestVerify.test_wrong_fee_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.009s
+
+OK

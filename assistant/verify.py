@@ -35,6 +35,8 @@ def parse_reply(text):
 def _numbers(text):
     """Digits in the text, ignoring section IDs like S3.2 and thousands separators like 2,000."""
     text = re.sub(r"\bS\d+(?:\.\d+)?\b", " ", text)
+    # Limits like '20 words' restate a formatting request; they are not facts about the organisation.
+    text = re.sub(r"\b\d+\s*(?:words?|characters?|lines?|sentences?)\b", " ", text, flags=re.I)
     return set(re.findall(r"\d+", re.sub(r"(?<=\d),(?=\d)", "", text)))
 
 
